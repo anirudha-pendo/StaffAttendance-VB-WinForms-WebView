@@ -1,4 +1,6 @@
-﻿Imports System.Data.OleDb
+﻿Imports System.Collections.Generic
+Imports System.Data.OleDb
+Imports Pendo.Desktop
 
 Public Class leaveapply
     Public Property email As String
@@ -20,6 +22,16 @@ Public Class leaveapply
             i = cmd.ExecuteNonQuery
             If i > 0 Then
                 MsgBox("Registration successful!", MsgBoxStyle.OkOnly, "Success")
+                'Pendo: the leave request was approved and saved
+                Dim durationDays As Integer
+                Integer.TryParse(txtduration.Text, durationDays)
+                PendoSdk.Track("leave_request_processed", New Dictionary(Of String, Object) From {
+                    {"outcome", "approved"},
+                    {"duration_days", durationDays},
+                    {"availability", availability},
+                    {"start_date", DateTime.Parse(dtstartdate.Text)},
+                    {"end_date", DateTime.Parse(dtenddate.Text)}
+                })
                 Dim ret As New homepage
                 ret.email = email
                 ret.Show()
@@ -53,6 +65,14 @@ Public Class leaveapply
         Else
             availability = "Available"
             MsgBox("Not approved!", vbCritical)
+            'Pendo: the leave request was not approved because it is 30 days or longer
+            PendoSdk.Track("leave_request_processed", New Dictionary(Of String, Object) From {
+                {"outcome", "not_approved"},
+                {"duration_days", days},
+                {"availability", availability},
+                {"start_date", DateTime.Parse(dtstartdate.Text)},
+                {"end_date", DateTime.Parse(dtenddate.Text)}
+            })
         End If
     End Sub
 

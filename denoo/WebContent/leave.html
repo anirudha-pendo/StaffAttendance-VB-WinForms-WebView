@@ -41,6 +41,11 @@
       var start = new Date(document.getElementById("start").value);
       var end = new Date(document.getElementById("end").value);
       var days = Math.round((end - start) / 86400000) + 1;
+      // Pendo: the leave days calculator computed a day count
+      pendo.track("leave_days_calculated", {
+        days_count: days,
+        is_valid_range: days > 0,
+      });
       document.getElementById("message").textContent = days > 0
         ? "That is " + days + " day(s) of leave."
         : "The end date must be on or after the start date.";

@@ -1,4 +1,6 @@
-﻿Imports System.Data.OleDb
+﻿Imports System.Collections.Generic
+Imports System.Data.OleDb
+Imports Pendo.Desktop
 
 Public Class check
     Public Property email As String
@@ -38,6 +40,13 @@ Public Class check
             i = cmd.ExecuteNonQuery
             If i > 0 Then
                 MsgBox("Registration successful!", MsgBoxStyle.OkOnly, "Success")
+                'Pendo: the clocking record was written, with the times the staff member logged
+                PendoSdk.Track("clocking_record_saved", New Dictionary(Of String, Object) From {
+                    {"report_time", reporttime},
+                    {"leave_time", leavetime},
+                    {"working_time", txtworktime.Text},
+                    {"extra_time", txtextratime.Text}
+                })
                 login.Show()
                 Me.Hide()
             Else

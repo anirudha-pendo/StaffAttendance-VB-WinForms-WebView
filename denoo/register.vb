@@ -1,4 +1,6 @@
-﻿Imports System.Data.OleDb
+﻿Imports System.Collections.Generic
+Imports System.Data.OleDb
+Imports Pendo.Desktop
 
 Public Class register
     Dim conn As New OleDb.OleDbConnection("Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & Application.StartupPath & "\denoo.accdb")
@@ -52,6 +54,11 @@ Public Class register
             i = cmd.ExecuteNonQuery
             If i > 0 Then
                 MsgBox("Registration successful!", MsgBoxStyle.OkOnly, "Success")
+                'Pendo: the account was created, as admin when it is the first user
+                PendoSdk.Track("account_registered", New Dictionary(Of String, Object) From {
+                    {"level", level},
+                    {"is_first_user", level = "admin"}
+                })
                 login.Show()
                 Me.Hide()
                 conn.Close()

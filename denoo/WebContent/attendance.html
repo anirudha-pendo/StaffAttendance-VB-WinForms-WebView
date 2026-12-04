@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Attendance Rules</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Handbook</a>
+    <a href="attendance.html" class="active">Attendance Rules</a>
+    <a href="leave.html">Leave Policy</a>
+  </nav>
+  <main>
+    <h1>Attendance Rules</h1>
+    <table>
+      <thead>
+        <tr><th>Rule</th><th>Details</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Report time</td><td>Clock in by 08:00.</td></tr>
+        <tr><td>Leave time</td><td>Clock out after 17:00.</td></tr>
+        <tr><td>Working time</td><td>Eight hours a day, Monday to Friday.</td></tr>
+        <tr><td>Extra time</td><td>Time after 17:00 counts as extra time.</td></tr>
+      </tbody>
+    </table>
+    <p><button type="button" id="acknowledge">I have read the rules</button></p>
+    <p id="message" role="status"></p>
+  </main>
+  <script>
+    document.getElementById("acknowledge").addEventListener("click", function () {
+      document.getElementById("message").textContent = "Thank you. You have read the attendance rules.";
+    });
+  </script>
+</body>
+</html>

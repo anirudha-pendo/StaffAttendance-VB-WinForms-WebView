@@ -90,4 +90,11 @@ Public Class homepage
         leav.Show()
         Me.Hide()
     End Sub
+
+    Private Sub cmdhandbook_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmdhandbook.Click
+        Dim hb As New handbook
+        hb.email = email
+        hb.Show()
+        Me.Hide()
+    End Sub
 End Class

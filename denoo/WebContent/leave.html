@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Leave Policy</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Handbook</a>
+    <a href="attendance.html">Attendance Rules</a>
+    <a href="leave.html" class="active">Leave Policy</a>
+  </nav>
+  <main>
+    <h1>Leave Policy</h1>
+    <details>
+      <summary>How many leave days do I get?</summary>
+      <p>Every staff member gets 21 days of annual leave.</p>
+    </details>
+    <details>
+      <summary>How do I apply?</summary>
+      <p>Use the Leave screen. Pick a start date and an end date, then submit.</p>
+    </details>
+    <details>
+      <summary>Who approves my leave?</summary>
+      <p>An administrator approves or rejects every request in the admin panel.</p>
+    </details>
+    <h2>Leave days calculator</h2>
+    <form id="calculator">
+      <label for="start">Start date</label>
+      <input id="start" type="date" required>
+      <label for="end">End date</label>
+      <input id="end" type="date" required>
+      <button type="submit">Count days</button>
+    </form>
+    <p id="message" role="status"></p>
+  </main>
+  <script>
+    document.getElementById("calculator").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var start = new Date(document.getElementById("start").value);
+      var end = new Date(document.getElementById("end").value);
+      var days = Math.round((end - start) / 86400000) + 1;
+      document.getElementById("message").textContent = days > 0
+        ? "That is " + days + " day(s) of leave."
+        : "The end date must be on or after the start date.";
+    });
+  </script>
+</body>
+</html>

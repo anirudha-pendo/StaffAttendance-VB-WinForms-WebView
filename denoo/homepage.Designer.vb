@@ -31,6 +31,7 @@ Partial Class homepage
         Me.cmddetails = New System.Windows.Forms.Button()
         Me.cmdjob = New System.Windows.Forms.Button()
         Me.cmdcheck = New System.Windows.Forms.Button()
+        Me.cmdhandbook = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -110,6 +111,21 @@ Partial Class homepage
         Me.cmdleave.TabIndex = 23
         Me.cmdleave.Text = "Leave"
         Me.cmdleave.UseVisualStyleBackColor = False
+        '
+        'cmdhandbook
+        '
+        Me.cmdhandbook.BackColor = System.Drawing.Color.Aqua
+        Me.cmdhandbook.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
+        Me.cmdhandbook.FlatAppearance.BorderSize = 0
+        Me.cmdhandbook.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.cmdhandbook.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cmdhandbook.ForeColor = System.Drawing.Color.DimGray
+        Me.cmdhandbook.Location = New System.Drawing.Point(45, 349)
+        Me.cmdhandbook.Name = "cmdhandbook"
+        Me.cmdhandbook.Size = New System.Drawing.Size(88, 44)
+        Me.cmdhandbook.TabIndex = 43
+        Me.cmdhandbook.Text = "Handbook"
+        Me.cmdhandbook.UseVisualStyleBackColor = False
         '
         'cmddetails
         '
@@ -349,6 +365,7 @@ Partial Class homepage
         Me.Controls.Add(Me.cmddetails)
         Me.Controls.Add(Me.cmdjob)
         Me.Controls.Add(Me.cmdcheck)
+        Me.Controls.Add(Me.cmdhandbook)
         Me.Controls.Add(Me.Label1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
@@ -367,6 +384,7 @@ Partial Class homepage
     Friend WithEvents cmddetails As System.Windows.Forms.Button
     Friend WithEvents cmdjob As System.Windows.Forms.Button
     Friend WithEvents cmdcheck As System.Windows.Forms.Button
+    Friend WithEvents cmdhandbook As System.Windows.Forms.Button
     Friend WithEvents Label1 As System.Windows.Forms.Label
     Friend WithEvents Label2 As System.Windows.Forms.Label
     Friend WithEvents Label3 As System.Windows.Forms.Label

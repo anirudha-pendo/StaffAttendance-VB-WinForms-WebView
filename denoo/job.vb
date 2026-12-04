@@ -1,4 +1,6 @@
-﻿Imports System.Data.OleDb
+﻿Imports System.Collections.Generic
+Imports System.Data.OleDb
+Imports Pendo.Desktop
 
 Public Class job
     Dim conn As New OleDb.OleDbConnection("Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & Application.StartupPath & "\denoo.accdb")
@@ -18,6 +20,11 @@ Public Class job
             i = cmd.ExecuteNonQuery
             If i > 0 Then
                 MsgBox("Registration successful!", MsgBoxStyle.OkOnly, "Success")
+                'Pendo: the job record was written
+                PendoSdk.Track("job_details_saved", New Dictionary(Of String, Object) From {
+                    {"department", txtdepartment.Text},
+                    {"work_title", txtworktitle.Text}
+                })
                 login.Show()
                 Me.Hide()
             Else

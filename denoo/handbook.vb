@@ -4,6 +4,11 @@ Imports Microsoft.Web.WebView2.Core
 Public Class handbook
     Public Property email As String
 
+    Public Sub New()
+        InitializeComponent()
+        Pendo.Desktop.WebView2.PendoWebView2.Attach(webViewHandbook, "https://cdn.pendo-dev.pendo-dev.com")
+    End Sub
+
     Private Async Sub handbook_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
         Try
             Await webViewHandbook.EnsureCoreWebView2Async()

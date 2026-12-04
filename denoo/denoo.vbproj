@@ -58,10 +58,20 @@
     <Reference Include="Microsoft.Web.WebView2.Wpf, Version=1.0.864.35, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.WebView2.1.0.864.35\lib\net45\Microsoft.Web.WebView2.Wpf.dll</HintPath>
     </Reference>
+    <Reference Include="Pendo.Desktop, Version=0.0.0.0, Culture=neutral, PublicKeyToken=72b18d7bbdc37781, processorArchitecture=MSIL">
+      <HintPath>..\packages\Pendo.Desktop.0.1.0-preview.1\lib\net462\Pendo.Desktop.dll</HintPath>
+    </Reference>
+    <Reference Include="Pendo.Desktop.WebView2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=72b18d7bbdc37781, processorArchitecture=MSIL">
+      <HintPath>..\packages\Pendo.Desktop.WebView2.0.1.0-preview.1\lib\net462\Pendo.Desktop.WebView2.dll</HintPath>
+    </Reference>
+    <Reference Include="Pendo.Desktop.WinForms, Version=0.0.0.0, Culture=neutral, PublicKeyToken=72b18d7bbdc37781, processorArchitecture=MSIL">
+      <HintPath>..\packages\Pendo.Desktop.WinForms.0.1.0-preview.1\lib\net462\Pendo.Desktop.WinForms.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Deployment" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
@@ -81,6 +91,7 @@
     <Import Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApplicationEvents.vb" />
     <Compile Include="about.Designer.vb">
       <DependentUpon>about.vb</DependentUpon>
     </Compile>
